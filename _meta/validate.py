@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Validate hub skills or a consuming project's enabled skill stubs."""
+"""Validate hub skills: frontmatter, Chinese name prefix, resources, layout."""
 
 from __future__ import annotations
 
-import argparse
 import os
 import re
 import sys
@@ -11,14 +10,11 @@ from pathlib import Path
 
 
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(?P<yaml>[\s\S]*?)\r?\n---(?:\r?\n|\Z)")
-POINTER_RE = re.compile(
-    r"(?i)vendor[\\/]+skills-hub[\\/]+(?P<name>[a-z0-9-]+)[\\/]+SKILL\.md"
-)
 MACHINE_PATH_RE = re.compile(r"(?i)(?:\b[a-z]:[\\/]|http://localhost)")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CHINESE_PREFIX_RE = re.compile(r"^\[(?=[^\]]*[\u4e00-\u9fff])[^\]\s]+\] ")
 FORBIDDEN_DIRECTORIES = {"node_modules", ".venv", "__pycache__"}
 ALLOWED_NON_SKILL_DIRECTORIES = {"doc", "_meta"}
-STUB_MAX_LINES = 6
 FORBIDDEN_EXTENSIONS = {
     ".pyc",
     ".zip",
@@ -125,6 +121,11 @@ def parse_metadata(
         )
     if not description:
         issues.append(f"{path} : description must not be empty.")
+    elif not CHINESE_PREFIX_RE.match(description):
+        issues.append(
+            f"{path} : description must start with a Chinese name prefix like "
+            "'[运行时排查] '."
+        )
 
     return {"name": name, "description": description, "content": content}
 
@@ -168,118 +169,38 @@ def validate_hub_skill(directory: Path, issues: list[str]) -> None:
                     )
 
 
-def validate_project_skill(
-    root: Path,
-    directory: Path,
-    metadata: dict[str, str],
-    issues: list[str],
-) -> None:
-    pointers = list(POINTER_RE.finditer(metadata["content"]))
-    skill_file = directory / "SKILL.md"
-    if len(pointers) > 1:
-        issues.append(f"{skill_file} : a hub stub must point to exactly one hub SKILL.md.")
-        return
-    if not pointers:
-        if re.search(r"(?i)vendor[\\/]+skills-hub", metadata["content"]):
-            issues.append(
-                f"{skill_file} : contains a hub-style pointer that does not match "
-                "the supported path format."
-            )
-        return
-
-    line_count = len(metadata["content"].rstrip("\n").splitlines())
-    if line_count > STUB_MAX_LINES:
-        issues.append(
-            f"{skill_file} : stub has {line_count} lines; keep it to at most "
-            f"{STUB_MAX_LINES} (frontmatter plus one pointer sentence)."
-        )
-
-    target_name = pointers[0].group("name")
-    if target_name != directory.name:
-        issues.append(
-            f"{skill_file} : pointer target '{target_name}' must match "
-            f"directory '{directory.name}'."
-        )
-        return
-
-    target_path = root / "vendor" / "skills-hub" / target_name / "SKILL.md"
-    if not target_path.is_file():
-        issues.append(f"{skill_file} : hub target does not exist: {target_path}")
-        return
-
-    target_metadata = parse_metadata(target_path, target_name, issues)
-    if target_metadata is not None:
-        if metadata["name"] != target_metadata["name"]:
-            issues.append(f"{skill_file} : stub name differs from hub skill name.")
-        if metadata["description"] != target_metadata["description"]:
-            issues.append(
-                f"{skill_file} : stub description differs from hub skill description."
-            )
-
-
-def validate(scope: str, root: Path, script_path: Path) -> int:
+def validate(root: Path, script_path: Path) -> int:
     issues: list[str] = []
     hub_root = script_path.resolve().parent.parent
-    normalized_root = os.path.normcase(str(root.resolve()))
-    normalized_hub_root = os.path.normcase(str(hub_root))
+    if os.path.normcase(str(root.resolve())) != os.path.normcase(str(hub_root)):
+        print(
+            "validate.py must run with the hub root as the current directory. "
+            f"Current: {root}",
+            file=sys.stderr,
+        )
+        return 2
 
-    if scope == "Hub":
-        if normalized_root != normalized_hub_root:
-            print(
-                "Scope Hub must run with the hub root as the current directory. "
-                f"Current: {root}",
-                file=sys.stderr,
-            )
-            return 2
-        skills_root = root
-    else:
-        if normalized_root == normalized_hub_root:
-            print(
-                "Scope Project must run with the host project root as the current directory.",
-                file=sys.stderr,
-            )
-            return 2
-        expected_script = root / "vendor" / "skills-hub" / "_meta" / "validate.py"
-        if os.path.normcase(str(expected_script.resolve())) != os.path.normcase(
-            str(script_path.resolve())
-        ):
-            print(
-                "Scope Project must run from a host root whose "
-                "vendor\\skills-hub contains this script. "
-                f"Current: {root}",
-                file=sys.stderr,
-            )
-            return 2
-        skills_root = root / "agent" / "skills"
-        if not skills_root.is_dir():
-            print(f"Project skills directory does not exist: {skills_root}", file=sys.stderr)
-            return 2
+    validate_hub_layout(root, issues)
 
     try:
         skill_directories = sorted(
             (
                 item
-                for item in skills_root.iterdir()
+                for item in root.iterdir()
                 if item.is_dir() and (item / "SKILL.md").is_file()
             ),
             key=lambda item: item.name.casefold(),
         )
     except OSError as error:
-        print(f"Unable to scan skills directory '{skills_root}': {error}", file=sys.stderr)
+        print(f"Unable to scan skills directory '{root}': {error}", file=sys.stderr)
         return 2
-
-    if scope == "Hub":
-        validate_hub_layout(root, issues)
 
     for directory in skill_directories:
         skill_file = directory / "SKILL.md"
         metadata = parse_metadata(skill_file, directory.name, issues)
         if metadata is None:
             continue
-        if scope == "Hub":
-            validate_hub_skill(directory, issues)
-        else:
-            validate_project_skill(root, directory, metadata, issues)
+        validate_hub_skill(directory, issues)
 
     if issues:
         for issue in issues:
@@ -287,17 +208,14 @@ def validate(scope: str, root: Path, script_path: Path) -> int:
         return 1
 
     print(
-        f"Validation passed ({scope}; {len(skill_directories)} skill(s)); "
+        f"Validation passed ({len(skill_directories)} skill(s)); "
         "structural checks only, content correctness is not verified."
     )
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=("Hub", "Project"), required=True)
-    args = parser.parse_args()
-    return validate(args.scope, Path.cwd(), Path(__file__))
+    return validate(Path.cwd(), Path(__file__))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,8 @@
 include:
   - 方案取舍
   - 被否决的替代方案
-  - 决策 D1 至 D15
+  - 决策 D1 至 D16
+  - 旧决策归档
   - 两项决定说明
 
 exclude:
@@ -22,7 +23,7 @@ exclude:
 
 | | 机制 | catalog 成本 | 可复现性 | 判定 |
 |---|---|---|---|---|
-| **A 单仓 + 指针桩** | hub 挂 `vendor/`，扫描根只放桩 | 只付启用的 N 行 | 强（桩随仓库走） | ✅ **采纳** |
+| ~~A 单仓 + 指针桩~~ | hub 挂 `vendor/`，扫描根只放桩 | 只付启用的 N 行 | 强（桩随仓库走） | ~~采纳~~ 已归档：由 D16 取代 |
 | B 单仓 + sparse-checkout | 只检出用到的目录 | 0 额外 | **弱**：sparse 配置存于 `.git/modules/...`，不随仓库分发 | ✗ 否决 |
 | C 单仓 + `skills.json` 清单 | loader 读清单过滤 | 只付启用的 N 行 | 强 | ✗ 否决 |
 | D 安装器 + lock（vendor 模式） | 脚本拷选中的 skill | 0 额外 | 中（依赖脚本） | ✗ 否决 |
@@ -34,21 +35,19 @@ exclude:
 - **D**：丢失 submodule 语义（与 G2 冲突）；升级要改 lock 再提交，且副本问题以"精选版"形式回归。
 
 > 曾考虑"C 的窄用途"——把第三方 skill 单列为 per-skill submodule。`easyeda-api` 的处置最终落在"项目专属 skill 就地保留"（[easyeda-api 处置](决策-decisions.md#4-决定说明easyeda-api-的处置)），不需要第二个挂载点，因此该分支不启用。
+>
+> 2026-12-30 补记：指针桩机制已取消，改由 cc switch 直接指向 hub（D16）。
 
 ### 1.2 多工具目录如何适配（次决策）
 
 | | 机制 | 物理副本 | clone 即用 | 主要短板 | 判定 |
 |---|---|---|---|---|---|
-| **B1 junction** | `.cursor/skills`、`.github/skills` 为目录联接，指向 `agent/skills` | **1 份** | ❌ 需一次 bootstrap | 联接点不进 git；仓库搬家后目标失效 | ✅ **采纳** |
+| ~~B1 junction~~ | `.cursor/skills`、`.github/skills` 为目录联接，指向 `agent/skills` | **1 份** | ❌ 需一次 bootstrap | 联接点不进 git；仓库搬家后目标失效 | ~~采纳~~ 已归档：由 D16 取代 |
 | B2 生成式多份桩 | 每个工具目录各放一份 6 行桩，脚本生成 + 校验 | 3 份 | ✅ | 文件数 ×N，description 三处重复 | ✗ |
 | B3 提交式 symlink | git `120000` 链接 | 0 额外 | ⚠️ | **本机无权限**：会落成文本文件，工具看到的是文件不是目录 | ✗ 不可行 |
 | B4 地址文件指路 | 工具目录里放一个文本，写明 `agent/skills` 地址 | 0 | ✅ | 失去原生 skill catalog，靠模型自觉 | ✗ |
 
-**选择 B1 的依据**
-
-- 五个工具目录，实际常驻的只有 3 个（`agent` / `.cursor` / `.github`），为它们各维护一份桩是把 6 行文本复制三遍；junction 让"一份桩，三处可见"，漂移在物理上不可能发生。
-- 本机没有 symlink 权限且 `core.symlinks=false`（F/[现状体检](快照-status.md#1-现状体检迁移前快照) 末行），B3 直接出局；junction 是唯一既能"真目录、零权限"又能被所有工具透明跟随的机制。
-- 代价被显式接受：**联接点不进 git**，所以 `git clone` 之后必须跑一次 `bootstrap_tools.py`。为此配套 `doctor` 检查（[校验](参考-reference.md#5-校验)），把"静默缺失"变成"显式报错"。
+> 2026-12-30 补记：junction 机制已取消，由 cc switch 直接指向 hub 作为技能来源（D16）。
 
 ## 2. 决策记录
 
@@ -57,20 +56,23 @@ exclude:
 | D1 | 采用单仓 hub，而非 per-skill 多仓 | 单人维护 20 项目，仓库数成本 O(1) vs O(N)（可维护性） |
 | D2 | hub 用 submodule 内嵌，不用安装器/lock | gitlink 即 lock，原生语义，零工具链（简洁性） |
 | D3 | hub 挂 `vendor/skills-hub`，不挂 `agent/skills` | 后者是扫描根，会导致全量登记（F5 / P3） |
-| D4 | 用指针桩做启用清单，不用 `skills.json` | 目录存在性即配置，无需 loader 支持（简洁性 / 兼容性） |
-| D5 | 桩只允许一层，直指 hub | 避免 2 次跳转与中间层漂移（性能 / 一致性） |
+| ~~D4~~ | 已归档：用指针桩做启用清单，不用 `skills.json` | 由 D16 取代（2026-12-30 取消桩层） |
+| ~~D5~~ | 已归档：桩只允许一层，直指 hub | 由 D16 取代（2026-12-30 取消桩层） |
 | D6 | 默认 pin commit，不跟随分支 | 升级必须是显式决策（可复现性） |
 | D7 | hub 根平铺，不套 `skills/` 子层 | 挂载路径语义正确（`.../skills-hub/stm32-debug`） |
 | D8 | 托管 GitHub，仓库手动创建 | 原为 Gitee（国内拉取速度），2026-12-30 迁移至 GitHub；不由脚本代建，避免权限与命名耦合 |
 | D9 | `easyeda-api` 定为项目专属 skill，不入 hub | 它是第三方上游 submodule（475 个受跟踪文件，含 `node_modules`，会被 Hub 的依赖目录校验拒绝）；留在项目内更便于跟随上游更新（[easyeda-api 处置](决策-decisions.md#4-决定说明easyeda-api-的处置)） |
 | ~~D10~~ | 已废止：不再以"≥2 个项目复用"作为收录门槛 | 用户 2026-10-22 决定移除该门槛；改以"是否依赖上游专属设施"作为技术判断依据，判据见 [`AGENTS.md`](../AGENTS.md)「不要做」 |
-| **D11** | 工具目录用 **junction**，不用 symlink、不用多份桩 | 本机无 symlink 权限；junction 零权限、真目录、工具透明；代价是需 bootstrap（[多工具适配决策](决策-decisions.md#12-多工具目录如何适配次决策)） |
-| **D12** | 桩层放在**项目内**，不放 hub 内 | 启用清单是项目属性；链接不跨 submodule 边界（[桩层位置的决定](决策-decisions.md#3-决定说明桩层为什么放在项目内)） |
-| **D13** | 禁用 `git clean -xdf`（本项目群内） | junction 会被穿透，导致真实内容被删（R13） |
+| ~~D11~~ | 已归档：工具目录用 **junction**，不用 symlink、不用多份桩 | 由 D16 取代（2026-12-30 取消 junction，改由 cc switch 直接指向 hub） |
+| ~~D12~~ | 已归档：桩层放在**项目内**，不放 hub 内 | 由 D16 取代（2026-12-30 取消桩层） |
+| ~~D13~~ | 已归档：禁用 `git clean -xdf`（本项目群内） | 原因为 junction 会被穿透；junction 已取消，此条随之归档 |
 | **D14** | `code-map` 只派生可机械重算的结构事实（模块、公开面、依赖边、入口点），不含文件职责与设计意图 | 照搬 aoci 的逐文件语义索引需要模型参与：描述写错无法校验、每次改动要重跑，与"零自研工具链 + 幂等脚本"冲突（可维护性 / 一致性） |
 | **D15** | 收录外部 skill 只取正文协议，宿主专属的触发与调用声明不进 hub | `disable-model-invocation`、`agents/openai.yaml` 这类字段在本仓库没有消费方：校验不拦额外键、宿主也不读，写进去等于静默失效；用户触发约束改由 description 的触发措辞承担（一致性） |
+| **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验 |
 
-## 3. 决定说明：桩层为什么放在项目内
+## 3. 决定说明：桩层为什么放在项目内（已归档）
+
+> 2026-12-30 归档：桩层与 junction 已由 D16 取消，以下原文保留作历史记录。
 
 | 变体 | 结构 | 结果 | 判定 |
 |---|---|---|---|
@@ -99,4 +101,4 @@ exclude:
 
 - 它仍是 `agent/skills` 下的 gitlink，`git submodule update --init` 的行为与现在一致。
 - 它在 catalog 里占 1 条（31.5 KB 正文不进上下文，符合 F1）。
-- `.cursor/` / `.github/` 里那两份旧副本**必须删除**：junction 建立后，它们会变成"链接指向实体 + 目录里还有旧副本"的混合态，比现状更难排查。
+- `.cursor/` / `.github/` 里那两份旧副本**必须删除**（2026-12-30 后由 cc switch 直接指向 hub 与宿主 `agent/skills`，不再建 junction）。

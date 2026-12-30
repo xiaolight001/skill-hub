@@ -16,6 +16,8 @@ exclude:
 **时点材料**：写下来那天为真，之后不随设计变化而更新。判断"现在该怎么做"读 [`架构-architecture.md`](./架构-architecture.md) 与 [`参考-reference.md`](./参考-reference.md)。
 事故叙事单独放在 [`事故-postmortem.md`](./事故-postmortem.md)；版本变更见 [`变更史-changelog.md`](./变更史-changelog.md)。
 
+> **2026-12-30 时点注**：以下涉及指针桩、junction、bootstrap、doctor 的记录均为当时状态；这些机制已由 [决策 D16](./决策-decisions.md#2-决策记录) 取消，改由 cc switch 直接指向 `vendor/skills-hub`。
+
 ## 1. 现状体检（迁移前快照）
 
 > 2026-10-22 实测；v0.5 复核修正，修正项见 [变更史](变更史-changelog.md#1-变更记录)。仅作对比基线，现在的结构见 [架构](架构-architecture.md#3-架构)。

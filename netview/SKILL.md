@@ -1,6 +1,6 @@
 ---
 name: netview
-description: 从 .enet 网表生成紧凑的 AI 检查视图并校验。
+description: [网表视图] 从 .enet 网表生成紧凑的 AI 检查视图并校验。
 ---
 
 # 网表视图（netview）

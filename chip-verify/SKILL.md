@@ -1,6 +1,6 @@
 ---
 name: chip-verify
-description: 用 SWD 直读 STM32 的 DEV_ID、SRAM 分区与 Flash 容量，核对板载 MCU 与丝印是否一致。
+description: [芯片核对] 用 SWD 直读 STM32 的 DEV_ID、SRAM 分区与 Flash 容量，核对板载 MCU 与丝印是否一致。
 ---
 
 # 芯片核对（chip-verify）
