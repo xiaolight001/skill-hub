@@ -1,0 +1,93 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #141414;
+  color: #f2f2f0;
+}
+
+#stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0e0e0e;
+}
+
+#frame {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+#chrome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+#readout {
+  font-size: 14px;
+}
+
+#shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#shots button {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: #2a2a2a;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#shots button.active {
+  background: #f2f2f0;
+  color: #141414;
+}
+
+#hint {
+  font-size: 12px;
+  color: #9a9a96;
+}
+
+body.hide-ui #chrome,
+body.export #chrome {
+  display: none;
+}
+
+body.export {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+}
+
+body.export #stage {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+}
+
+body.export #frame {
+  width: 1920px;
+  height: 1080px;
+  max-width: none;
+}

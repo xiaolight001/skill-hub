@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>宣传视频预览</title>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="frame" width="1920" height="1080"></canvas>
+    </div>
+    <div id="chrome">
+      <div id="readout">载入…</div>
+      <div id="shots"></div>
+      <div id="hint">空格 播放 · ← → 跳秒 · Shift 为 5 秒 · , . 一帧 · [ ] 换镜 · L 循环本镜 · H 隐藏界面</div>
+    </div>
+    <script type="module" src="/src/preview.ts"></script>
+  </body>
+</html>

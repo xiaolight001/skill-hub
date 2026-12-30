@@ -1,0 +1,62 @@
+---
+include:
+  - 版本变更记录
+
+exclude:
+  - 现行规范
+  - 决策理由
+  - 实测数据
+---
+
+# skills-hub 变更记录
+
+按时间累积，只增不改。判断"现在是什么样"读 [`架构-architecture.md`](./架构-architecture.md)；为什么这么定读 [`决策-decisions.md`](./决策-decisions.md)。
+
+## 1. 变更记录
+
+| 版本 | 日期 | 变更 |
+|---|---|---|
+| v0.4 | 2026-10-22 | 方案定稿：单仓 hub + 指针桩 + junction + 项目内桩层；确定 `easyeda-api` 项目专属 |
+| v0.5 | 2026-10-22 | **全量实测复核**（[快照](快照-status.md)）：① 修正 `SKILL.md` 计数（75 原始 / 57 有效）；② 澄清"桶/桩不一致 ≠ 漂移"，真实差异为 EOL + 集合不对称；③ 发现 P1 的 7 个 skill 中 5 个只有单项目使用，拆为 P1a/P1b 并挂起裁决；④ 明确 40 KB 口径为单 `SKILL.md`；⑤ 补 pre-push hook 的 `core.hooksPath` 分发方式；⑥ 新增 R16（复制目录带入未跟踪内容）、R17（`pwsh` 缺失）；⑦ 新增[快照](快照-status.md)的就绪性复核与开工顺序 |
+| v0.6 | 2026-10-22 | 精简实施范围：取消 token/桩数预算、`new-skill.ps1`、`tools.json` 扩展、pre-push hook、硬体积上限、skill tag 与定期 bump 提醒；改为按模板手动建桩、提交前手动 validate；GitHub 仓库已创建，脚本统一以 Windows PowerShell 5.1 为基线 |
+| v0.7 | 2026-10-22 | 落地 P0 骨架；明确 bump 使用 fetch + commit SHA、validate Hub/Project 扫描边界、干净克隆步骤与三工具探针验收；本地 bare remote 全新克隆、submodule、bootstrap、doctor、两种校验范围及正负例通过；GitHub 和真实 AI 工具仍待验收 |
+| v0.8 | 2026-10-22 | 将三个 PowerShell 管理脚本迁移为 Python 3 脚本（本机在 Python 3.12.14 上验证）；校验和 doctor 使用标准库，junction 仍由 Windows `mklink /J` 创建；临时 Windows fixture 覆盖校验正负例、junction 生命周期、doctor 与实体目录保护 |
+| v0.9 | 2026-10-22 | 按用户决定跳过 Cursor / Copilot / DSH 探针并继续 P1a；从受跟踪源导入 `doc-index`、`runtime-debug`，将 doc-index 命令和文档改为 Hub 路径、移除项目专属链接及机器路径；Hub 校验与五个 doc-index 子命令 fixture 通过，尚未发布或切换 v2x-sandbox |
+| v1.0 | 2026-10-22 | 发布 Hub 技能 commit `b44680e` 并在 `v2x-sandbox` 本地接入；建立 junction、迁移两项 stub、doctor 与目标元数据核对通过；记录五项未迁移项目技能的既存 description 超长问题，未改工具兼容性状态 |
+| v1.1 | 2026-10-22 | 新增 `_meta/*.cmd` 包装器：解释器按 `SKILLS_HUB_PYTHON` → `_meta\hub.python`（本地忽略）→ PATH 解析，文档与宿主项目不再出现任何 Python 绝对路径（D14）；`hub.python` 与 `*.cmd` 的换行规则一并加入 |
+| v1.2 | 2026-10-22 | junction 依赖的 Python 下限从 3.12 降到 3.9：3.12+ 用 `os.path.isjunction`，3.9–3.11 回退 `st_reparse_tag`；PATH 中的 3.11.15 与 conda 3.12.14 均通过完整 fixture，指定解释器由必需变为可选 |
+| v1.3 | 2026-10-22 | 采纳方案 E 并去掉多余层：删除 `_meta/*.cmd` 包装器、`hub.python` 本地配置及对应的 `.gitignore` / `.gitattributes` 规则；junction 统一用 `st_reparse_tag` 判断（3.9+），命令回到 `python <脚本>` |
+| v1.4 | 2026-10-22 | 移除 description 的 60 字上限（校验只要求非空）；废止 D10 的"≥2 项目复用"收录门槛，改以"是否依赖上游专属设施"判断；从 deepseek-harness（MIT）收录 6 个通用技能并注明来源 |
+| v1.5 | 2026-10-24 | `doc-index` 改名并扩为 `doc-management`：判据前置，索引模式与决策记录模式各自成文件按需加载；脚本路径与生成标记说明同步。取舍依据见 `决策-notes-method.md` |
+| v1.6 | 2026-10-24 | 按文档时态拆分文档：设计规范、决策记录、时点材料各成一份（v1.7 起再按用途分层）；`doc-management` 新增「文档时态」轴，规定一篇文档只能有一个时态；同时修掉收录门槛、版本号、`doc-index` 旧名等 5 处矛盾 |
+| v1.7 | 2026-10-24 | 按用途把文档分层为架构 / 参考 / 指南 / 决策 / 事故 / 变更史 / 快照 / 术语八份，每份一个职责；`doc/` 启用索引模式，`doc/INDEX.md` 为生成的职责一览 |
+| v1.8 | 2026-10-24 | 收敛：删除重复与过期内容（快照的实施复核、notes 方法的最小形态、指南的命令速查与脚本说明、README 的步骤副本）；修掉失效的章节号引用、`索引规格.md` 文件名、两条指向 hub 外的链接与 `runtime-debug` description 的断句；`_meta` 的 bootstrap 与 doctor 共用 `shared.py` |
+| v1.9 | 2026-10-30 | 增补「与宿主约定的关系」「维护既有文档」「批量整理旧文档」三节：宿主层名映射与唯一清单优先于内建层名；改名、搬家、删除后同步链接与索引；旧文档按结构→内容→资料分批整理并给出两张清单 |
+| v1.10 | 2026-11-03 | 明确宿主接入要求：只启用本项目会用到的 skill、桩的 `name`/`description` 与 hub 正文逐字一致、`.gitignore` 两个工具目录带来源注释、README 写明 submodule 与 bootstrap 初始化命令；指南 §2 同步补步骤与 README 片段 |
+| v1.11 | 2026-11-19 | 校验器接管可机械判定的规则：Hub 范围新增 Markdown 相对链接与锚点校验（跳过代码块与行内代码）、顶层目录白名单（无 `SKILL.md` 且不是 `doc`/`_meta` 即失败）；Project 范围新增桩 ≤6 行检查；成功输出声明只校验结构。`doc-management` 第 4 步与参考 §2/§5 同步 |
+| v1.12 | 2026-11-19 | 条目准入判据：`agent-experience` 把"删掉显而易见的约束"上移为全局判据并补第二个测试（写错会导致错误）。`索引规格.md` 补 `include`/`exclude` 的写法边界（条目不是目录、H2 只作线索、不复述 H1）与"`validate` 通过不证明条目写得对" |
+| v1.13 | 2026-11-19 | 脚本归属收口：`doc-management` 第 4 步撤掉 hub 内部命令，改为本 skill 的 `scripts/index_docs.py validate`；"说明性链接须置于代码块"移到参考 §5，skill 不再依赖 hub 布局 |
+| v1.14 | 2026-11-19 | 规格与机器收口：`index_docs.py` 的 `validate` 执行条目 ≤20 字、"索引根自身含 `.no-index`"判为错误，成功时输出覆盖摘要（文档 / 分区 / 排除区）；`索引规格.md`、`索引模式.md` 补「停用与移除」。升级提示：宿主若已有超 20 字条目，bump 后 `validate` 会失败 |
+| v1.15 | 2026-11-19 | 新增 `code-map` skill：从代码树派生 `CODE_MAP.md`，记录体沿用 aoci 子集 `路径[语言 行数]: A:公开面`、模块边单列（无 `F:` / `S:` 字段），`update` 重写、`validate` 逐字比对，坏文件与超大文件计入报告；`doc-management` 把 `CODE_MAP.md` 加入固定角色排除名单。不引入 aoci 的二进制、MCP 与逐文件语义索引，见 D14 |
+| v1.16 | 2026-11-19 | `doc-management` 增加可选的 `规划-` 层：记录已采纳、未实施的多阶段计划，实施后结论进参考或决策、进度进快照；同时写入「不记录讨论期临时选项代号（如方案 A / B / C）」的写法约束 |
+| v1.17 | 2026-11-19 | `doc-management` 新增 [`规划模式.md`](../doc-management/规划模式.md)：按线分篇、暂缓项独立成篇、部分完成只删已完成项、必备内容、与其他层的边界、自检清单；`index_docs.py` 新增 `lint` 子命令，检查规划文档残留 `- [x]` 与缺状态行、全树相对链接与锚点、`exclude` 条目标题漂移；`索引规格.md`「lint 检查项」、`索引模式.md`、`SKILL.md` 同步 |
+| v1.18 | 2026-11-20 | `doc-management` 按宿主实地核对整改：条目约定放宽为可直接取章节标题（3～10 条，与 `suggest` 一致）；空层改为在 README 声明、不建占位文件，并补「事故叙事不得写进快照」与「登记表属于参考层」；`AGENTS.md` 的 Front Matter 改为可有可无、脚本不校验；批量整理给出 `../doc/` 范本目录。`index_docs.py`：索引按层顺序排序、lint 新增现状层时态混排与无法校验链接的警告、规划文档按 `规划/` 目录识别、重名标题锚点带 `-1` 后缀、Python 3.9 版本守卫；规格补决策记录树置于索引树内须放 `.no-index`、重跑 `update` 后索引顺序会变 |
+| v1.19 | 2026-11-20 | 收敛：`doc-management` 删 `索引模式.md`，操作流程、迁移、停用、排障、`suggest`、`lint` 全部并入 [`索引规格.md`](../doc-management/索引规格.md)（一个模式一份权威），修掉其中「按相对路径排序」与层顺序的矛盾以及「五个子命令」的计数；`SKILL.md` 的索引操作步骤、`规划模式.md` 与 `决策记录模式.md` 的重复条目改为指针。`_meta/validate.py` 删除 Markdown 链接与锚点检查（与 `lint` 重复的两套实现），改由 `lint` 单点负责，AGENTS 与指南的命令清单同步 |
+| v1.20 | 2026-11-20 | `code-map` 按宿主实地使用整改：① 新增 Vue 支持（`.vue` 只读 `<script>` / `<script setup>` 块，取 `export` 与 import，`.vue` 说明符可补全），此前 Vue 项目的视图与组件完全不进地图；② 内部依赖边从「模块 → 模块」改为「文件 → 文件」，第三方仍按模块聚合，文件边超过 400 条时整节退回模块聚合并在首行注明——原聚合在中等规模后端里把上百条边压成个位数；③ 公开面截断从「12 个」改为 1000 字符预算；④ `validate` 失败时输出结构差异摘要（新增/删除文件、仅行数变化、公开面变化、依赖增减、入口与分区），过期地图从「只能重跑」变成「可判断」；⑤ 修掉包目录兜底解析遍历集合导致的地图不确定性。升级提示：依赖节标题由「模块边」改为「依赖」，旧地图需重跑 `update` |
+| v1.21 | 2026-12-08 | 新增 `grill` skill：收录 `mattpocock/skills`（MIT）的 grilling 协议，上游 `grill-me` 的入口语义并入 description；宿主专属字段与调用方式不移植，见 D15 |
+| v1.22 | 2026-12-08 | 文档分层收口：快照里的开放问题登记移入 [参考 §7](参考-reference.md#7-开放问题登记)；快照新增「外部技能收录记录」一节并给迁移计划补日期；`grill` 的收录取舍落为 D15 |
+| v1.23 | 2026-12-12 | `doc-management` 按 `agent-experience` 重整入口：`SKILL.md` 首屏给出「哪类任务读哪份」的分流表与三条硬约束（脚本不创建 `INDEX.md`、派生篇禁改、改名删除走子命令），删除各专文的重复指针；`索引规格.md` 去掉 `操作流程` 里的命令副本、合并重复的「派生文件」小节、子命令表按共性前置重写（只描述行为，删掉逐行重复的「不创建 INDEX.md」）；`排障` 只留错误信息没说清的三种动作，其余按提示修；`决策记录模式.md`、`规划模式.md` 的 `SKILL.md` / `索引规格.md` 引用改为可校验的相对链接，修掉指向不存在小节的「常见误判」 |
+| v1.24 | 2026-12-12 | `doc-management` 新增旧文档归档机制：整篇移入同级 `archived/`（带 `.no-index`）即移出索引、`lint`、`sync`、`validate` 的扫描面；只追加的层（变更史 / 快照 / 事故 / 决策）越过 25 节或 30KB 时切出旧窗口篇再 `move` 归档，归档篇只读、取回用 `move`。取代原「快照移入同名 `-归档` 篇」的旧说法（那篇仍留在扫描面内，等于没归档）。`索引规格.md` 新增「归档」节（阈值唯一出处）与「归档目录缺标记」检查，「操作流程」补第 6 步；`SKILL.md` 层表快照行改为指向该节、台账段补一句归档指引。`index_docs.py`：新增 `_lint_archive_size`（只追加层阈值提示）与 `_lint_archive_dirs`（`archived/` 缺 `.no-index` 即警告）并抽出 `ARCHIVE_DIR` / `ARCHIVE_MAX_H2` / `ARCHIVE_MAX_BYTES` / `ARCHIVE_LAYERS` 常量；`_append_change_history` 的前缀由 `变更史-文档结构` 放宽为 `变更史-`，修掉本仓库 `变更史-changelog.md` 下 `rename` / `move` / `retire` 静默跳过记录的问题。`selftest.py` 补 5 项断言（27/27） |
+| v1.25 | 2026-12-12 | `doc-management` 按仓库内三个 skill 各修一轮：① 依 `ci-test-reliability` 重写 [`selftest.py`](../doc-management/scripts/selftest.py)——子进程加 120s 超时（`git mv` 卡住要报失败而非耗尽 job 预算）、每条命令同时断言退出码与输出、每组用例独立临时仓库 + 单组异常不拖垮其余组、Windows 只读 .git 对象的清理失败改为显式报出；顺带发现真 bug：`sync` 的 `new_include` 别名 `existing`，追加同时改两者使 `new_include == existing` 恒真，**`sync` 从未补过一条 `include`**（旧自测数 `  - ` 个数把 exclude 也算进来，一直假通过），已改为拷贝并新增 `include_items()` 精确断言。② 依 `error-handling` 修失败路径：`_write_utf8` 抛带路径与系统原因的 `DocError`（替换失败时原文件不变），`sync` / `nav` / `_rewrite_link_targets` / `_append_change_history` 各自捕获并计入退出码，`_git` 返回 `(ok, stderr)` 由调用方决定中止或降级，`cmd_relocate` / `cmd_retire` 补「源已不在」「两路都失败」的返回 1 分支。③ 依 `prose-leakage` 删掉 `SKILL.md` 里 HEAD 上不可解析的「宿主项目曾删掉事故占位」轶事，改为直接陈述后果。④ 依 `agent-experience`「最小上下文起步」把「派生文件（数据篇）」「时间精度」「批量整理旧文档」三节下沉到新文件 [`写作细则.md`](../doc-management/写作细则.md)（`SKILL.md` 10.2KB → 7.2KB），首屏分流表补一行指针。自测 50/50 |
+| v1.26 | 2026-12-12 | `doc-management` 修 `rename` / `move` 越权改内容：`cmd_relocate` 原来在改完链接后跑全库 `sync`，于是每次搬家都按正文 H2 给无关文档补 `include`——宿主 v2x-sandbox 的一次搬家改了 8 篇的 Front Matter，还把「只写稳定分类」的变更史 `include` 从 6 条推到 10 条，直接违反宿主自己的约束（该现象在 v1.25 修好 `sync` 的别名 bug 后才暴露）。改为只做 `git mv` + 链接改写 + `update` + `nav` + 变更史条目，不再碰任何文档的 Front Matter（`cmd_retire` 一直是这么做的，本次对齐）。`索引规格.md` 的「操作流程」第 3 步与子命令表同步；`selftest.py` 新增两条断言（搬家前后旁观篇 Front Matter 逐字不变、变更史标题写仓库相对路径；旧行为下均失败），自测 52/52。变更史条目原用文件名，搬进同级子目录会写成「A.md → A.md」，改为仓库相对路径 |
+| v1.27 | 2026-12-13 | `doc-management` 吸收 `agent-experience` 的通用写作判据（`agent-experience` 本身未改动，仍按需加载）：`SKILL.md` 在「文档分层」前新增「写作判据」一节——只写推不出来的、一个事实只有一个家、每句话都要抵得过阅读成本；[`写作细则.md`](../doc-management/写作细则.md) 新增同名首节给逐句判法与反例，并恢复「专题」定位。原层表标题里的「一个事实只有一个家」与该节「同一事实只在一个层里完整陈述」删除，同一事实改由上节陈述一次；description 与首屏分流表补「判断一句话该不该写」 |
+| v1.28 | 2026-12-13 | `doc-management` 瘦身：只删可推导的部分，功能与校验行为不变，文本 41.0KB → 29.7KB、529 行 → 398 行，其中 [`索引规格.md`](../doc-management/索引规格.md) 22.3KB → 11.0KB。删「脚本接口」整节、「能力（子命令）」12 行表、「lint 检查项」11 行判据表、「生成格式」的排序与重名消歧细则——这些都能从 `--help`、报错信息或 `update` 生成的文件直接读到；「操作流程」五个编号子节压成「场景与命令」一张表，「排障」三行表压成两句，「条目约定」17 行压成 6 条，「归档」去掉目录树。`scripts/index_docs.py` 新增 `HELP` 与 `-h` / `--help` / `help`（退出码 0，不改变任何命令行为；未知子命令提示跑 `--help`），把命令、参数、`nav` 哨兵语法与 11 项 lint 检查移作文本之外的权威。`写作细则.md` 的指针改指「生成物与标记」，`决策记录模式.md`、`规划模式.md` 的「脚本接口」指针改为 `--help`，`SKILL.md` 分流表与脚本说明同步。判据一律保留：层表、写作判据、决策记录启用条件、规划状态行、扫描与分区、归档阈值 |
+| v1.29 | 2026-12-13 | `doc-management` 按两个宿主（`v2x-sandbox3/v2x-bot`、`BiLaiV3`）的实地使用继续瘦身，文本 29.7KB → 28.0KB、398 行 → 387 行。① **删 `dup-baseline` 子命令**：两个宿主都没有基线文件、也从未跑过它，而它把「跨篇重复表格」的判据搬到了文件里，读者要先知道有 `dup-baseline` 才看得懂 `lint` 的报错。`index_docs.py` 删该命令、`DUP_BASELINE` 常量、`_dup_hash` / `_load_dup_baseline` / `cmd_dup_baseline`、`import hashlib` 与 handlers 注册；`_lint_dup` 去掉基线豁免分支，判据改为「同一表格行（≥3 列、规范化后 ≥12 字）出现在 ≥2 篇即警告」；`--help` 与用法行同步删掉该命令；`selftest.py` 删两条配套断言（52 → 50）。② **压缩表达**（判据一条不减）：`SKILL.md` 层表由三列改两列，删「不属于这里」11 行，改为一段跨层归属通则（命名与格式规则 / 参数 / 失败后果 → 参考，操作步骤 → 指南，理由与否决 → 决策，实测数字 → 快照，结构变更 → 变更史，事故叙事 → 事故）；`决策记录模式.md` 的启用条件表压成四条；[`写作细则.md`](../doc-management/写作细则.md) 三节各留判法加 1～2 个反例，删除与判法重复的解释句。回归：v2x-bot `lint` 59 篇仍 0 错 0 警，BiLaiV3 `lint` 31 篇仍 0 错 1 警（`快照-实施进度.md` 46KB 越阈值，既有告警） |
+| v1.30 | 2026-12-15 | `doc-management` 增加规划状态行与跨篇正文检查：规划文档状态行超过 200 字或出现完成 / 历史叙述词时警告；现状层纠错叙事词扩展；跨篇正文按归一化句子 ≥24 字、8-gram 包含度 ≥0.65 命中时警告，并支持 `.docdup-baseline` 冻结存量；`--help` 与 `selftest.py` 同步 |
+| v1.31 | 2026-12-15 | `doc-management` 收敛重复正文检查：`dup-baseline` 改为按当前重复集重写（不再并集保留旧哈希），当前无重复时删除基线文件；`lint` 输出基线冻结条数；路径 / 文件名 token 与 `依据`、`整理`、`资料链接`、`适用工程`、`来源`、`原件`、`资料`、`路径` 等元数据段整段不参与相似度，降低来源说明与模板行误报；[`SKILL.md`](../doc-management/SKILL.md) 与 [`写作细则.md`](../doc-management/写作细则.md) 补相应约束，`selftest.py` 63/63 |
+| v1.32 | 2026-12-15 | `doc-management` 落地只读审计流程：新增 [`审计模式.md`](../doc-management/审计模式.md)（7 项审计清单、报告骨架与修复顺序），`SKILL.md` 分流表加入审计入口；`index_docs.py` 增加低误报结构检查：多 H1 与标题跳级、README 表格型手工目录、规划状态行分钟时刻、带量词派生计数、现状层时态词扩展，`selftest.py` 69/69 |
+| v1.33 | 2026-12-15 | `doc-management` 审计模式补对外口径判据：售前方案按完整产品能力描述，不把当前开发态限制写成功能边界；实现缺口只留在规划或快照 |
+| v1.34 | 2026-12-28 | 新增 `lingg-ui` skill：lingg 产品标准界面风格，含 `tokens.json` 三层令牌、五类控件规范、Web / Python / Unity 映射指南、全组件单页预览 `preview.html`（样式、脚本与令牌数据位于 `preview/`）及 `scripts/sync_preview.py` 令牌校验与同步。按单一事实归属收敛：`component` 层只保留 65 个几何尺寸令牌，颜色与阴影统一由 `semantic` 承担，删除 134 个透传别名；通用规则集中到 `references/foundations.md`（文字角色、常用组合、弱化图标），验证闭环落在 `references/review.md`，控件规范只引用角色与语义令牌；`lingg-ui` 相关跨篇重复警告为 0 |
+| v1.35 | 2026-12-28 | `lingg-ui` 预览按参考仓库复核修复：下拉选择由原生 `<select>` 改为利用 Menu 面板令牌绘制的自绘下拉（4px 内边距、34px 选项、已选项右侧对勾不使用填充高亮、展开箭头旋转 180°、支持方向键 / Enter / Esc 与点击外部关闭），覆盖可见范围、只读选择、表单环境与日期时间。其余控件与规范对齐：加载按钮改用 `is-loading` 保留主按钮配色并补 Spinner 尺寸，按钮补 active 状态；Alert 描述改 `fontSize.sm`，Switch 禁用态不再降低透明度而改用令牌，Skeleton 尺寸、表头内边距、树形缩进、步骤条标题色与 Tabs 溢出修复同步落实；侧边导航示例改为 `size.sidebar` 宽并补 20px 图标，Split 补实际指针拖拽与 `spacing.3` 热区，Tooltip 补 200ms 延迟，可点击卡片补键盘触发；组件堆叠断点由 920px 改为 768px；`base.md`、`form.md`、`navigation.md` 同步更新，`lingg-ui` 相关跨篇重复警告保持 0 |
+| v1.36 | 2026-12-28 | `lingg-ui` 补充数字输入规格与预览：`form.md` 新增 Number Input，隐藏浏览器原生数字箭头并以自绘步进按钮替代（步进区宽 `spacing.6`、输入框右内边距 `spacing.8`、1px `border-subtle` 分隔；图标、悬停与禁用按语义与通用状态规则）；`preview.html`、`preview/preview.css`、`preview/preview.js` 增加「并发上限」演示，支持按 `step` 增减、保持小数精度、空值回退 `min` 及到达 `min` / `max` 时对应按钮禁用；`SKILL.md` 文件地图同步 |
+| v1.37 | 2026-12-28 | `lingg-ui` 主题主色切换为 Lingg Logo 品牌蓝 `#0039C8`：`tokens.json` 的 `primitive.color.blue` 以 `#0039C8` 为 500 重建十阶色板（50 `#EBEFFB` 至 900 `#00164C`）；暗色主题 `primary-default` 取品牌阶 400 `#3361D3`、`primary-hover` 取 `#0039C8`、`primary-active` 取 `#002FA6`、`primary-text` 取 `#6688DE`。同步按新主色重算 `focus-ring`、`bg-selected`、`primary-subtle`、`primary-subtle-hover`、`primary-border`、`info-subtle`、`info-border` 共 7 处旧主色 rgba 字面量；`python.md`、`unity.md` 示例色值同步；`sync_preview.py` 重新生成 `preview/tokens-data.js`，浅色与深色主题浏览器校验通过 |

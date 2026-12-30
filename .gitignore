@@ -1,0 +1,8 @@
+# 本机 ACL 权限恢复快照，禁止提交。
+.dsh-acl-recovery/
+
+# 本地工具生成的 Python 字节码与虚拟环境。
+__pycache__/
+*.py[cod]
+.venv/
+.trae-html-share-packages/lingg-ui/preview.html.zip
