@@ -183,6 +183,44 @@ function initPreview() {
     applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
   });
 
+  /* 窄屏侧边栏抽屉 */
+  var sidebar = document.getElementById('sidebar');
+  var sidebarToggle = document.getElementById('sidebarToggle');
+  var sidebarClose = document.getElementById('sidebarClose');
+  var sidebarMask = document.getElementById('sidebarMask');
+  var narrowQuery = window.matchMedia('(max-width: 920px)');
+
+  function setSidebar(open) {
+    sidebar.classList.toggle('open', open);
+    sidebarMask.classList.toggle('open', open);
+    document.body.classList.toggle('sidebar-open', open);
+    sidebarToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      sidebarClose.focus();
+    } else if (narrowQuery.matches && sidebar.contains(document.activeElement)) {
+      sidebarToggle.focus();
+    }
+  }
+
+  sidebarToggle.addEventListener('click', function () {
+    setSidebar(!sidebar.classList.contains('open'));
+  });
+  sidebarClose.addEventListener('click', function () { setSidebar(false); });
+  sidebarMask.addEventListener('click', function () { setSidebar(false); });
+  sidebar.querySelectorAll('.nav-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (narrowQuery.matches) setSidebar(false);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && sidebar.classList.contains('open')) setSidebar(false);
+  });
+  var onNarrowChange = function (event) {
+    if (!event.matches) setSidebar(false);
+  };
+  if (narrowQuery.addEventListener) narrowQuery.addEventListener('change', onNarrowChange);
+  else if (narrowQuery.addListener) narrowQuery.addListener(onNarrowChange);
+
   /* Toast */
   var toastRegion = document.getElementById('toastRegion');
   var toastIcons = { success: 'i-check-circle', info: 'i-info', warning: 'i-alert-triangle', danger: 'i-alert-circle' };

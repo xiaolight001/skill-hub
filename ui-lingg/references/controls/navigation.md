@@ -23,7 +23,7 @@
 - 导航项：高 36px，圆角 `radius.md`，水平内边距 `spacing.3`，图标 `size.icon-md`，图标与文字间距 `spacing.2`，字号 `fontSize.sm`。
 - 状态：默认文字 `text-secondary`；悬停背景 `bg-hover`、文字 `text-primary`；激活使用导航选中。
 - 分组标题使用标注角色，与上一组间距 `spacing.4`。
-- 窄屏可收起为宽 64px 的图标栏，图标居中并配 Tooltip；不保留无法辨认的截断文字。
+- 窄屏（宽度小于 920px）收起为左侧抽屉：默认隐藏，顶部栏左侧放品牌 logo 与名称，右侧放展开按钮（`btn-ghost btn-icon`，图标 `i-menu`）；展开时抽屉宽 `size.sidebar`（不超过视口 85%），层级 `zIndex.modal`，配 `bg-mask` 遮罩，点击遮罩、关闭按钮、Esc 或选中导航项后收起；抽屉内品牌行右侧放关闭按钮。不保留无法辨认的截断文字。
 
 ## 面包屑 Breadcrumb
 
