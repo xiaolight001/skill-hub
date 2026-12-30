@@ -41,8 +41,8 @@ python doc-management/scripts/index_docs.py lint .
 ## 新增或修改 skill
 
 1. 在 hub 根建 `<name>/SKILL.md`，frontmatter 只写 `name`、`description`。
-2. `name` 用小写字母、数字、连字符，且必须等于目录名。
-3. `description` 必须以 `[短中文名] ` 开头（方括号内至少含汉字、不含空白，后跟一个半角空格），之后只写“何时使用”，说明触发场景；不设字数上限，但不要写“怎么做”。
+2. `name` 用小写字母、数字、连字符，且必须等于目录名；必须以领域前缀开头（`agent-` `ui-` `doc-` `code-` `hw-` `debug-` `test-` `git-` `core-` `media-` `req-`）。
+3. `description` 必须以 `` `短中文名` `` 加一个半角空格开头（反引号内至少含汉字、不含空白），之后只写“何时使用”，说明触发场景；不设字数上限，但不要写“怎么做”。
 4. 正文用中文书写；命令、API、字段名、模式串、代码块保持英文原样，不翻译。
 5. 需要附带脚本或规格时放在同一 skill 目录内，且只用标准库。
 6. 跑 `python _meta/validate.py` 与 `python doc-management/scripts/index_docs.py lint .`，通过后再提交。

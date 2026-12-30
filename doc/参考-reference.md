@@ -24,12 +24,12 @@ exclude:
 | 约束 | 说明 |
 |---|---|
 | 平铺 | `SKILL.md` 位于 hub 根下一级；**不套 `skills/` 子层**（否则挂载后路径变成 `.../skills/skills/x`） |
-| 目录名 | 小写 ASCII + 连字符，等于 frontmatter 的 `name`；如 `runtime-debug` |
+| 目录名 | 小写 ASCII + 连字符，等于 frontmatter 的 `name`；必须以领域前缀开头（`agent-` `ui-` `doc-` `code-` `hw-` `debug-` `test-` `git-` `core-` `media-` `req-`），如 `debug-runtime` |
 | 非 skill 目录 | 以下划线开头（`_meta/`），loader 与校验脚本按"是否有 `SKILL.md`"判定，不依赖命名 |
 | 资源 | 允许 `scripts/`、`references/`、`assets/`，文件名可含中文（现状已有 `规格.md`），但目录名保持 ASCII |
 | 挂载点 | `vendor/skills-hub`：不含裸 `skills` 路径段，避免 `**/skills/*/SKILL.md` 类 glob 命中 |
 | 收录门槛 | 判据只在 [`AGENTS.md`](../AGENTS.md)「不要做」完整陈述一次，此处不复制 |
-| description | 必须以 `[短中文名] ` 开头（方括号内至少含汉字、不含空白，后跟一个半角空格），之后只写触发场景；由 `validate.py` 检查 |
+| description | 必须以 `` `短中文名` `` 加一个半角空格开头（反引号内至少含汉字、不含空白），之后只写触发场景；由 `validate.py` 检查 |
 
 ## 2. 工具接入（cc switch）
 
@@ -63,7 +63,7 @@ exclude:
 | 检查 | 失败后果 |
 |---|---|
 | 每个直接 skill 目录，frontmatter `name` == 目录名 | AI 选错/找不到 |
-| `description` 以 `[短中文名] ` 开头，且非空 | 空描述导致无法选择；中文名缺失时无法在 catalog 区分 |
+| `description` 以 `` `短中文名` `` 加空格开头，且非空 | 空描述导致无法选择；中文名缺失时无法在 catalog 区分 |
 | skill 文本不出现盘符绝对路径、`http://localhost` 等机器专属路径 | skill 换项目即失效（P2 复发） |
 | 不含已知构建产物或无关二进制（`*.pyc`、`node_modules/`、`*.zip`、`*.ttf` 等） | 防止误把本地产物或无关文件收进 hub |
 | 每个顶层目录要么有 `SKILL.md`，要么是允许的非 skill 目录（`doc`、`_meta`） | 新建 skill 忘写 `SKILL.md` 时静默不生效 |
@@ -78,7 +78,7 @@ Hub 文档的内部链接与锚点由 `doc-management` 的 `lint` 检查（唯�
 
 | 编号 | 风险 | 对策 |
 |---|---|---|
-| R1 | 忘记写中文名前缀 | validate 检查 `description` 以 `[短中文名] ` 开头 |
+| R1 | 忘记写中文名前缀 | validate 检查 `description` 以 `` `短中文名` `` 加空格开头 |
 | R2 | 忘记 bump，长期停在旧版 | 宿主仓库记录 gitlink；需要升级时由宿主项目显式 bump |
 | R3 | 全量暴露导致 catalog 偏大 | 接受的设计取舍；新增 skill 时控制 `description` 文本长度 |
 | R4 | cc switch 未配置 `vendor/skills-hub` 为来源 | 宿主 README 写明初始化步骤；接入由人工在 cc switch 完成 |
@@ -90,7 +90,7 @@ Hub 文档的内部链接与锚点由 `doc-management` 的 `lint` 检查（唯�
 | R10 | GitHub 仓库改名/误删，20 个项目 URL 同时失效 | 每个项目独立 `.gitmodules`，脚本可批量改 URL；任意一台已克隆的开发机都可作为备份 |
 | **R11** | cc switch 未接入或配置丢失，工具侧**静默**看不到任何 skill | 宿主 README 写明接入步骤；必要时在 cc switch 中复查来源 |
 | **R12** | 仓库搬家/改盘符后 cc switch 中配置的来源路径失效 | 搬迁后手工更新 cc switch 来源 |
-| **R16** | 迁移时用 Robocopy / 资源管理器拖拽"复制目录"代替导出，把**未跟踪**内容一起搬进 hub | 实测 `promo-film` 工作区 **105 MB / 2800 文件**，tracked 仅 21 个（`template/app/node_modules` 被 `template/.gitignore` 忽略）。迁移必须用 `git ls-files` 列表 + `git archive` 导出，禁止复制目录 |
+| **R16** | 迁移时用 Robocopy / 资源管理器拖拽"复制目录"代替导出，把**未跟踪**内容一起搬进 hub | 实测 `media-promo-film` 工作区 **105 MB / 2800 文件**，tracked 仅 21 个（`template/app/node_modules` 被 `template/.gitignore` 忽略）。迁移必须用 `git ls-files` 列表 + `git archive` 导出，禁止复制目录 |
 | **R17** | 新机器默认 `python` 版本过低，管理脚本无法运行 | 版本下限为 3.9；低于 3.9 时脚本启动即打印原因并以退出码 2 结束（[解释器要求](参考-reference.md#4-解释器要求)） |
 
 ## 7. 开放问题登记

@@ -1,0 +1,21 @@
+{
+  "name": "media-promo-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "draft": "tsx scripts/render.ts video --samples 1 --out ../out/draft.mp4",
+    "stills": "tsx scripts/render.ts stills"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "@types/three": "0.180.0",
+    "playwright-core": "^1.55.1",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

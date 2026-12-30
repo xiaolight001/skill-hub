@@ -25,7 +25,8 @@ exclude:
 | **扫描根** | AI 工具查找 skill 的固定目录，例如 `agent/skills`。hub 不能挂在这里 |
 | **catalog** | 工具加载到上下文里的 skill 目录，每项只含 `name` + `description` |
 | **渐进披露** | 先只给 catalog，命中后才加载正文。skill 机制的基础 |
-| **中文短名** | `description` 开头的 `[短中文名] ` 前缀，供 catalog 里快速辨识 |
+| **中文短名** | `description` 开头的 `` `短中文名` `` 前缀，供 catalog 里快速辨识 |
+| **领域前缀** | `name` 开头的 `agent-` `ui-` `doc-` `code-` `hw-` `debug-` `test-` `git-` `core-` `media-` `req-` 之一，用于按领域分组 |
 | **submodule** | Git 子仓库。父仓库只记录一个 gitlink |
 | **gitlink** | 父仓库索引里的 `160000 commit <sha>` 条目，指向子模块的某个提交。它就是版本锁 |
 | **bump** | 把宿主项目记录的 gitlink 换到 hub 的另一个提交 |

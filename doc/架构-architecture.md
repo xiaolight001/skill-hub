@@ -70,7 +70,7 @@ exclude:
 
 <project-root>\                         ← 消费项目
 ├─ vendor\skills-hub\                    ← submodule（整仓固定到某个 commit）
-│  └─ runtime-debug\SKILL.md             （正文，AI 按需读取）
+│  └─ debug-runtime\SKILL.md             （正文，AI 按需读取）
 └─ agent\skills\                         ← 项目专属 skill（可选）
    ├─ easyeda-api\                       ← 项目专属 skill：独立 submodule
    └─ easyeda-api-ext\                   ← 项目专属资产（无 SKILL.md）

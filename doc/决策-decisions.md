@@ -68,7 +68,7 @@ exclude:
 | ~~D13~~ | 已归档：禁用 `git clean -xdf`（本项目群内） | 原因为 junction 会被穿透；junction 已取消，此条随之归档 |
 | **D14** | `code-map` 只派生可机械重算的结构事实（模块、公开面、依赖边、入口点），不含文件职责与设计意图 | 照搬 aoci 的逐文件语义索引需要模型参与：描述写错无法校验、每次改动要重跑，与"零自研工具链 + 幂等脚本"冲突（可维护性 / 一致性） |
 | **D15** | 收录外部 skill 只取正文协议，宿主专属的触发与调用声明不进 hub | `disable-model-invocation`、`agents/openai.yaml` 这类字段在本仓库没有消费方：校验不拦额外键、宿主也不读，写进去等于静默失效；用户触发约束改由 description 的触发措辞承担（一致性） |
-| **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验 |
+| **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验。**2026-12-30 追加**：`name` 统一为「领域前缀-对象」，前缀白名单 `agent- ui- doc- code- hw- debug- test- git- core- media- req-` 由 validate 校验；全部 15 个 skill 已重命名，无旧名别名，宿主 cc switch 配置需同步改名（人工处理） |
 
 ## 3. 决定说明：桩层为什么放在项目内（已归档）
 

@@ -12,7 +12,20 @@ from pathlib import Path
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(?P<yaml>[\s\S]*?)\r?\n---(?:\r?\n|\Z)")
 MACHINE_PATH_RE = re.compile(r"(?i)(?:\b[a-z]:[\\/]|http://localhost)")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-CHINESE_PREFIX_RE = re.compile(r"^\[(?=[^\]]*[\u4e00-\u9fff])[^\]\s]+\] ")
+NAME_PREFIXES = (
+    "agent-",
+    "ui-",
+    "doc-",
+    "code-",
+    "hw-",
+    "debug-",
+    "test-",
+    "git-",
+    "core-",
+    "media-",
+    "req-",
+)
+CHINESE_PREFIX_RE = re.compile(r"^`(?=[^`]*[\u4e00-\u9fff])[^`\s]+` ")
 FORBIDDEN_DIRECTORIES = {"node_modules", ".venv", "__pycache__"}
 ALLOWED_NON_SKILL_DIRECTORIES = {"doc", "_meta"}
 FORBIDDEN_EXTENSIONS = {
@@ -119,12 +132,17 @@ def parse_metadata(
         issues.append(
             f"{path} : name must use lowercase ASCII letters, digits, and hyphens."
         )
+    elif not name.startswith(NAME_PREFIXES):
+        issues.append(
+            f"{path} : name must start with one of "
+            f"{', '.join(NAME_PREFIXES)} (got '{name}')."
+        )
     if not description:
         issues.append(f"{path} : description must not be empty.")
     elif not CHINESE_PREFIX_RE.match(description):
         issues.append(
             f"{path} : description must start with a Chinese name prefix like "
-            "'[运行时排查] '."
+            "`运行时排查` ."
         )
 
     return {"name": name, "description": description, "content": content}
