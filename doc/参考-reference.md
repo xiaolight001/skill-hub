@@ -23,22 +23,21 @@ exclude:
 
 | 约束 | 说明 |
 |---|---|
-| 平铺 | `SKILL.md` 位于 hub 根下一级；**不套 `skills/` 子层**（否则挂载后路径变成 `.../skills/skills/x`） |
+| 平铺 | `SKILL.md` 位于 hub 根下一级；**不套 `skills/` 子层**（否则安装后路径变成 `.../<name>/skills/<name>`） |
 | 目录名 | 小写 ASCII + 连字符，等于 frontmatter 的 `name`；必须以领域前缀开头（`agent-` `ui-` `doc-` `code-` `hw-` `debug-` `test-` `git-` `core-` `media-` `req-`），如 `debug-runtime` |
 | 非 skill 目录 | 以下划线开头（`_meta/`），loader 与校验脚本按"是否有 `SKILL.md`"判定，不依赖命名 |
 | 资源 | 允许 `scripts/`、`references/`、`assets/`，文件名可含中文（现状已有 `规格.md`），但目录名保持 ASCII |
-| 挂载点 | `vendor/skills-hub`：不含裸 `skills` 路径段，避免 `**/skills/*/SKILL.md` 类 glob 命中 |
 | 收录门槛 | 判据只在 [`AGENTS.md`](../AGENTS.md)「不要做」完整陈述一次，此处不复制 |
 | description | 必须以 `` `短中文名` `` 加一个半角空格开头（反引号内至少含汉字、不含空白），之后只写触发场景；由 `validate.py` 检查 |
 
 ## 2. 工具接入（cc switch）
 
-宿主不建桩、不建 junction；工具通过 cc switch 直接指向 hub：
+宿主不引入 hub 的任何文件，也不建桩或 junction；工具通过 cc switch 接入：
 
-- **引入方式**：宿主以 Git submodule 固定在 `vendor/skills-hub`，`name` / `description` 从 hub 正文读取。
-- **技能来源**：在 cc switch 里把 `vendor/skills-hub` 配置为技能来源，由人工操作接入；本仓库不实现 cc switch。
+- **技能来源**：在 cc switch 里把 GitHub 仓库 `xiaolight001/skill-hub` 配置为技能来源，由人工操作接入；本仓库不实现 cc switch。cc switch 把每个 skill 安装成本机副本（`~/.cc-switch/skills/<name>`），再以目录链接接进各工具的 skill 目录。
+- **无挂载点**：仓库里没有 `vendor/skills-hub`、没有 `.gitmodules`、没有 lock 文件；`name` / `description` 一律从本仓库正文读取。
 - **私有 skill**：宿主 `agent/skills` 作为第二个来源接入（见 [指南 §5](指南-cookbook.md#5-私有-项目专属-skill)）。
-- **全量暴露**：cc switch 指向 hub 后，项目会看到 hub 内全部 skill；这是接受的设计取舍，废止了原「按需暴露」目标。
+- **全量暴露**：cc switch 指向本仓库后，项目会看到全部 skill；这是接受的设计取舍，废止了原「按需暴露」目标。
 
 ## 3. 本仓库脚本清单
 
@@ -79,17 +78,17 @@ Hub 文档的内部链接与锚点由 `doc-management` 的 `lint` 检查（唯�
 | 编号 | 风险 | 对策 |
 |---|---|---|
 | R1 | 忘记写中文名前缀 | validate 检查 `description` 以 `` `短中文名` `` 加空格开头 |
-| R2 | 忘记 bump，长期停在旧版 | 宿主仓库记录 gitlink；需要升级时由宿主项目显式 bump |
+| R2 | 本机副本长期停在旧版 | 升级在 cc switch 里刷新来源完成（[指南 §3](指南-cookbook.md#3-更新来源)）；宿主仓库不记录版本 |
 | R3 | 全量暴露导致 catalog 偏大 | 接受的设计取舍；新增 skill 时控制 `description` 文本长度 |
-| R4 | cc switch 未配置 `vendor/skills-hub` 为来源 | 宿主 README 写明初始化步骤；接入由人工在 cc switch 完成 |
+| R4 | cc switch 未配置本仓库为来源 | 宿主 README 写明接入步骤；接入由人工在 cc switch 完成 |
 | R5 | 无关的大型文件或构建产物误入 hub | 收录时人工审阅；基础校验排除已知构建产物与无关二进制 |
 | R6 | Windows 换行/中文文件名导致 diff 噪音 | `.gitattributes`：`* text=auto`，`*.py text eol=lf`，`*.md text eol=lf` |
 | R7 | 同一 skill 被两个项目"就地改" | 改 skill 只能进 hub 提交，规则写在 [`AGENTS.md`](../AGENTS.md) |
-| R8 | GitHub 私有仓库在新环境 clone 缺凭证 | 本机凭据管理器保存一次；README 写明首次 `submodule update --init` 需登录 |
-| R9 | 远程分支名与本地不一致（`main` vs `master`） | 不配 `submodule.<name>.branch`，也不硬编码分支名 |
-| R10 | GitHub 仓库改名/误删，20 个项目 URL 同时失效 | 每个项目独立 `.gitmodules`，脚本可批量改 URL；任意一台已克隆的开发机都可作为备份 |
+| R8 | 新环境缺少 cc switch 来源配置 | 仓库公开、拉取无需认证；把本机配置的注册步骤写进宿主 README，由人工在 cc switch 里配一次 |
+| R9 | （已消除）远程分支名与本地不一致 | 不再有 submodule 配置与硬编码分支名；cc switch 拉取默认分支 |
+| R10 | GitHub 仓库改名/误删，来源全部失效 | 来源是单一仓库地址，改名需在 cc switch 里改一次；任意一台已克隆的开发机都可作为备份 |
 | **R11** | cc switch 未接入或配置丢失，工具侧**静默**看不到任何 skill | 宿主 README 写明接入步骤；必要时在 cc switch 中复查来源 |
-| **R12** | 仓库搬家/改盘符后 cc switch 中配置的来源路径失效 | 搬迁后手工更新 cc switch 来源 |
+| **R12** | 仓库改名后 cc switch 中保存的仓库地址失效 | 改名后在 cc switch 里更新来源 |
 | **R16** | 迁移时用 Robocopy / 资源管理器拖拽"复制目录"代替导出，把**未跟踪**内容一起搬进 hub | 实测 `media-promo-film` 工作区 **105 MB / 2800 文件**，tracked 仅 21 个（`template/app/node_modules` 被 `template/.gitignore` 忽略）。迁移必须用 `git ls-files` 列表 + `git archive` 导出，禁止复制目录 |
 | **R17** | 新机器默认 `python` 版本过低，管理脚本无法运行 | 版本下限为 3.9；低于 3.9 时脚本启动即打印原因并以退出码 2 结束（[解释器要求](参考-reference.md#4-解释器要求)） |
 

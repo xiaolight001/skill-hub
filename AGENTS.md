@@ -15,7 +15,7 @@ exclude:
 
 # Skills Hub 使用说明（面向 AI）
 
-跨项目复用的 skill 唯一真源。宿主项目以 Git submodule 形式把它固定在 `vendor/skills-hub`。
+跨项目复用的 skill 唯一真源。宿主项目不引入本仓库文件，改由 cc switch 直接以 GitHub 仓库为技能来源。
 
 ## 目录约定
 
@@ -71,8 +71,8 @@ python doc-management/scripts/index_docs.py lint .
 
 ## 宿主项目侧
 
-宿主不镜像 hub 进项目，工具通过 cc switch 直接指向 `vendor/skills-hub`。
+宿主不镜像 hub 进项目，工具通过 cc switch 直接以 GitHub 仓库 `xiaolight001/skill-hub` 为技能来源。
 
-- **引入方式**：以 Git submodule 固定在 `vendor/skills-hub`，由 `.gitmodules` 记录 path 与 url；不复制文件进项目。
-- **技能来源**：在 cc switch 里把 `vendor/skills-hub` 指为技能来源，由人工操作接入；项目专属 skill 可放在宿主 `agent/skills`，在 cc switch 里额外加一个来源。
-- **README**：写明初始化命令（`git submodule update --init --recursive`），否则新环境会静默缺少技能。
+- **引入方式**：完全不改宿主仓库——没有 submodule、没有 `vendor/skills-hub`、没有 `.gitmodules` 与 lock 文件。
+- **技能来源**：在 cc switch 里把 `xiaolight001/skill-hub` 指为技能来源，由人工操作接入并刷新；项目专属 skill 可放在宿主 `agent/skills`，在 cc switch 里额外加一个来源。
+- **README**：写明 cc switch 接入步骤（无 git 命令），否则新环境会静默缺少技能。

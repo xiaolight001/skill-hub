@@ -17,7 +17,7 @@ description: `文档索引` 需要为文档目录生成、更新或校验 INDEX.
 | 判断一句话该不该写、判派生数据篇、定时间精度、批量整理旧文档 | [`写作细则.md`](./写作细则.md) |
 | 只读审计全库文档的语义、时态、分层归属与索引漂移 | [`审计模式.md`](./审计模式.md) |
 
-- 脚本是本 skill 的 `scripts/index_docs.py`（宿主项目里在 `vendor/skills-hub/doc-management/scripts/`）；**命令与参数以 `--help` 为准**。
+- 脚本是本 skill 目录内的 `scripts/index_docs.py`；**命令与参数以 `--help` 为准**。
 - 脚本**不创建** `INDEX.md`：启用一棵树由人建空 `INDEX.md`，停用就删掉它。
 - `INDEX.md` 与其它带生成标记的派生篇是生成物，**不得手改**；改名 / 搬家 / 删除用 `rename` / `move` / `retire`，不要逐个手改链接。
 

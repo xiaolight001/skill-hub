@@ -5,11 +5,11 @@ description: `宣传视频` 用时间轴、浏览器预览和无头逐帧导出�
 
 # 宣传视频
 
-画面由播放时间决定。预览和导出调用同一个绘制函数。分镜只写各镜时长，绝对起止由程序排出来。新片从 `vendor/skills-hub/media-promo-film/template/` 整份复制（路径相对仓库根）。
+画面由播放时间决定。预览和导出调用同一个绘制函数。分镜只写各镜时长，绝对起止由程序排出来。新片从本 skill 目录内的 `template/` 整份复制。
 
 ## 新开一片
 
-把 `vendor/skills-hub/media-promo-film/template/` 整份复制到目标项目里，目录名自定。复制后的根下有 `app/`、`assets/`、`audio/`。
+把本 skill 目录内的 `template/` 整份复制到目标项目里，目录名自定。复制后的根下有 `app/`、`assets/`、`audio/`。
 
 在 `app/` 执行 `npm install`。需要本机已安装 Chrome，以及能在命令行找到的 `ffmpeg`（或设置环境变量 `FFMPEG` 指向 `ffmpeg.exe`）。
 

@@ -49,9 +49,9 @@ description: `代码地图` 需要在陌生代码树里定位模块边界、入�
 
 ## 脚本
 
-从宿主项目根运行，只服务本 skill：
+在 skill 目录内运行，只服务本 skill：
 
 ```text
-python vendor/skills-hub/code-map/scripts/code_map.py update <dir>
-python vendor/skills-hub/code-map/scripts/code_map.py validate <dir>
+python scripts/code_map.py update <dir>
+python scripts/code_map.py validate <dir>
 ```

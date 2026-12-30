@@ -2,7 +2,7 @@
 include:
   - 方案取舍
   - 被否决的替代方案
-  - 决策 D1 至 D16
+  - 决策 D1 至 D17
   - 旧决策归档
   - 两项决定说明
 
@@ -54,11 +54,11 @@ exclude:
 | # | 决策 | 依据 |
 |---|---|---|
 | D1 | 采用单仓 hub，而非 per-skill 多仓 | 单人维护 20 项目，仓库数成本 O(1) vs O(N)（可维护性） |
-| D2 | hub 用 submodule 内嵌，不用安装器/lock | gitlink 即 lock，原生语义，零工具链（简洁性） |
-| D3 | hub 挂 `vendor/skills-hub`，不挂 `agent/skills` | 后者是扫描根，会导致全量登记（F5 / P3） |
+| ~~D2~~ | 已归档：hub 用 submodule 内嵌，不用安装器/lock | 由 D17 取代（2026-12-30 取消 submodule，改由 cc switch 直接拉取 GitHub 仓库） |
+| ~~D3~~ | 已归档：hub 挂 `vendor/skills-hub`，不挂 `agent/skills` | 由 D17 取代（2026-12-30 取消挂载点，宿主项目不再含 hub 文件） |
 | ~~D4~~ | 已归档：用指针桩做启用清单，不用 `skills.json` | 由 D16 取代（2026-12-30 取消桩层） |
 | ~~D5~~ | 已归档：桩只允许一层，直指 hub | 由 D16 取代（2026-12-30 取消桩层） |
-| D6 | 默认 pin commit，不跟随分支 | 升级必须是显式决策（可复现性） |
+| ~~D6~~ | 已归档：默认 pin commit，不跟随分支 | 由 D17 取代（2026-12-30 取消 submodule，版本由 cc switch 刷新来源控制） |
 | D7 | hub 根平铺，不套 `skills/` 子层 | 挂载路径语义正确（`.../skills-hub/stm32-debug`） |
 | D8 | 托管 GitHub，仓库手动创建 | 原为 Gitee（国内拉取速度），2026-12-30 迁移至 GitHub；不由脚本代建，避免权限与命名耦合 |
 | D9 | `easyeda-api` 定为项目专属 skill，不入 hub | 它是第三方上游 submodule（475 个受跟踪文件，含 `node_modules`，会被 Hub 的依赖目录校验拒绝）；留在项目内更便于跟随上游更新（[easyeda-api 处置](决策-decisions.md#4-决定说明easyeda-api-的处置)） |
@@ -68,7 +68,8 @@ exclude:
 | ~~D13~~ | 已归档：禁用 `git clean -xdf`（本项目群内） | 原因为 junction 会被穿透；junction 已取消，此条随之归档 |
 | **D14** | `code-map` 只派生可机械重算的结构事实（模块、公开面、依赖边、入口点），不含文件职责与设计意图 | 照搬 aoci 的逐文件语义索引需要模型参与：描述写错无法校验、每次改动要重跑，与"零自研工具链 + 幂等脚本"冲突（可维护性 / 一致性） |
 | **D15** | 收录外部 skill 只取正文协议，宿主专属的触发与调用声明不进 hub | `disable-model-invocation`、`agents/openai.yaml` 这类字段在本仓库没有消费方：校验不拦额外键、宿主也不读，写进去等于静默失效；用户触发约束改由 description 的触发措辞承担（一致性） |
-| **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验。**2026-12-30 追加**：`name` 统一为「领域前缀-对象」，前缀白名单 `agent- ui- doc- code- hw- debug- test- git- core- media- req-` 由 validate 校验；全部 15 个 skill 已重命名，无旧名别名，宿主 cc switch 配置需同步改名（人工处理） |
+| **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验。**2026-12-30 追加**：`name` 统一为「领域前缀-对象」，前缀白名单 `agent- ui- doc- code- hw- debug- test- git- core- media- req-` 由 validate 校验；全部 15 个 skill 已重命名，无旧名别名，宿主 cc switch 配置需同步改名（人工处理）。**2026-12-30 再追加**：`vendor/skills-hub` 挂载点已由 D17 取消，来源改为 GitHub 仓库本身 |
+| **D17** | 取消 `vendor/skills-hub` submodule 部署，完全改用 cc switch 以 GitHub 仓库 `xiaolight001/skill-hub` 为技能来源 | cc switch 的 `skill-backups` 元数据已记录该仓库为来源（`readmeUrl` 指向 GitHub），它自己就把每个 skill 安装到 `~/.cc-switch/skills/<name>` 并以目录链接接进各工具；宿主侧再挂一份 submodule 只是多一份副本与一条版本链。取消后宿主项目零改动、无 `.gitmodules`、无 bump 动作；代价是失去按项目 pin（D6 归档），升级改为在 cc switch 刷新来源。同步：skill 内的脚本路径从 `vendor/skills-hub/<name>/scripts/...` 改为 skill 目录内相对路径 `scripts/...`；`架构`/`参考`/`指南`/`术语`/`AGENTS`/`README` 去掉挂载点、gitlink、bump 表述 |
 
 ## 3. 决定说明：桩层为什么放在项目内（已归档）
 

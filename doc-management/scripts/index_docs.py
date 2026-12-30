@@ -17,7 +17,7 @@
             跨篇重复表格与正文（派生事实复制）、现状层派生计数与纠错词
   dup-baseline 按当前跨篇重复重写 .docdup-baseline（冻结存量，已消失的条目移除）
 
-权威规格：vendor/skills-hub/doc-management/索引规格.md
+权威规格：同目录上一级的 索引规格.md
 仅使用标准库。UTF-8 无 BOM；生成文件换行 LF。
 """
 

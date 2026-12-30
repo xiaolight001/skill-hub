@@ -12,8 +12,8 @@
   $DESC      器件参数表：型号 | 描述（全量 Description，排序同 $DEVICES）
 
 用法:
-  python vendor/skills-hub/hw-netlist-view/scripts/enet_view.py build <enet> [--out FILE]
-  python vendor/skills-hub/hw-netlist-view/scripts/enet_view.py check <view> [enet]
+  python scripts/enet_view.py build <enet> [--out FILE]
+  python scripts/enet_view.py check <view> [enet]
 
 $DEVICES 续行默认含未接引脚（标 NC）。
 check 若给 enet，则从 .enet 重生成视图并逐段比对（$DEVICES/$NETS/$DESC），

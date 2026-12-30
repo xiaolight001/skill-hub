@@ -6,7 +6,7 @@
   update    重写树内全部 CODE_MAP.md（启用标记为空文件，由人创建）
   validate  只检查，失败退出码非零；成功时输出覆盖摘要
 
-权威规格：vendor/skills-hub/code-map/地图规格.md
+权威规格：同目录上一级的 地图规格.md
 仅使用标准库。UTF-8；生成文件换行 LF。
 """
 

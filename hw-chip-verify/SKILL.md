@@ -8,7 +8,7 @@ description: `芯片核对` 用 SWD 直读 STM32 的 DEV_ID、SRAM 分区与 Fla
 权威规格是同目录 `规格.md`；正文冲突以规格为准。脚本：
 
 ```text
-python vendor/skills-hub/hw-chip-verify/scripts/chip_verify.py [--part 型号] [--deep] [--flash-write] [--json]
+python scripts/chip_verify.py [--part 型号] [--deep] [--flash-write] [--json]
 ```
 
 ## 为什么不用丝印
@@ -18,7 +18,7 @@ python vendor/skills-hub/hw-chip-verify/scripts/chip_verify.py [--part 型号] [
 ## 用法
 
 ```powershell
-python vendor/skills-hub/hw-chip-verify/scripts/chip_verify.py --deep
+python scripts/chip_verify.py --deep
 ```
 
 脚本从 PATH 或 STM32Cube 安装目录查找 `STM32_Programmer_CLI` 与 `arm-none-eabi-nm`，不需要预先配置工具链。

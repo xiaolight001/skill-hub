@@ -8,7 +8,7 @@ description: `CubeMX工程` 处理 STM32CubeMX 工程配置、代码生成、工
 权威规格是同目录 `规格.md`；本文给出通用工作流，详细检查规则以规格为准。先识别当前工程，不假设固定仓库、板卡、MCU、引脚、时钟或构建脚本。
 
 ```text
-python vendor/skills-hub/hw-stm32-cubemx/scripts/ioc_check.py <工程目录> [--netlist <hw-netlist-view网表视图> --mcu <MCU位号>] [--hse-hz <外部高速时钟Hz>] [--generated-dir <生成物目录>] [--launch <launch.json>]
+python scripts/ioc_check.py <工程目录> [--netlist <hw-netlist-view网表视图> --mcu <MCU位号>] [--hse-hz <外部高速时钟Hz>] [--generated-dir <生成物目录>] [--launch <launch.json>]
 ```
 
 ## 单一真源

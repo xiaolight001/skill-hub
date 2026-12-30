@@ -16,7 +16,7 @@ exclude:
 **时点材料**：写下来那天为真，之后不随设计变化而更新。判断"现在该怎么做"读 [`架构-architecture.md`](./架构-architecture.md) 与 [`参考-reference.md`](./参考-reference.md)。
 事故叙事单独放在 [`事故-postmortem.md`](./事故-postmortem.md)；版本变更见 [`变更史-changelog.md`](./变更史-changelog.md)。
 
-> **2026-12-30 时点注**：以下涉及指针桩、junction、bootstrap、doctor 的记录均为当时状态；这些机制已由 [决策 D16](./决策-decisions.md#2-决策记录) 取消，改由 cc switch 直接指向 `vendor/skills-hub`。
+> **2026-12-30 时点注**：以下涉及指针桩、junction、bootstrap、doctor 的记录均为当时状态；这些机制已由 [决策 D16](./决策-decisions.md#2-决策记录) 取消。其中提到的 `vendor/skills-hub` submodule 部署也已由 [决策 D17](./决策-decisions.md#2-决策记录) 取消，改由 cc switch 直接以 GitHub 仓库为技能来源。（`快照` 里的 submodule 只作历史记录保留，不再更新。）
 
 ## 1. 现状体检（迁移前快照）
 

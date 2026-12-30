@@ -1,6 +1,6 @@
 # skills-hub
 
-跨项目复用的 skill 唯一真源。宿主项目以 Git submodule 把它固定在 `vendor/skills-hub`，由 cc switch 直接指向该仓库作为技能来源。
+跨项目复用的 skill 唯一真源。宿主项目不引入本仓库文件，接入方式见 [AGENTS.md](./AGENTS.md)「宿主项目侧」与 [指南 §2](./doc/指南-cookbook.md#2-项目启用首次接入)。
 
 - 面向 AI 的规则、目录约定与命令：[AGENTS.md](./AGENTS.md)
 - 文档职责一览：[doc/INDEX.md](./doc/INDEX.md)

@@ -8,8 +8,8 @@ description: `网表视图` 从 .enet 网表生成紧凑的 AI 检查视图并�
 权威规格是同目录 `规格.md`；正文冲突以规格文档为准。脚本：
 
 ```text
-python vendor/skills-hub/hw-netlist-view/scripts/enet_view.py build <enet> [--out FILE]
-python vendor/skills-hub/hw-netlist-view/scripts/enet_view.py check <view> [enet]
+python scripts/enet_view.py build <enet> [--out FILE]
+python scripts/enet_view.py check <view> [enet]
 ```
 
 要点：
