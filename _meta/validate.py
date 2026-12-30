@@ -25,7 +25,8 @@ NAME_PREFIXES = (
     "media-",
     "req-",
 )
-CHINESE_PREFIX_RE = re.compile(r"^`(?=[^`]*[\u4e00-\u9fff])[^`\s]+` ")
+CHINESE_PREFIX_RE = re.compile(r"^【(?=[^】]*[\u4e00-\u9fff])[^】\s]+】 ")
+YAML_HAZARD_RE = re.compile(r"(:(\s|$)|(^|\s)#|\t)")
 FORBIDDEN_DIRECTORIES = {"node_modules", ".venv", "__pycache__"}
 ALLOWED_NON_SKILL_DIRECTORIES = {"doc", "_meta"}
 FORBIDDEN_EXTENSIONS = {
@@ -142,7 +143,12 @@ def parse_metadata(
     elif not CHINESE_PREFIX_RE.match(description):
         issues.append(
             f"{path} : description must start with a Chinese name prefix like "
-            "`运行时排查` ."
+            "【运行时排查】 ."
+        )
+    elif YAML_HAZARD_RE.search(description):
+        issues.append(
+            f"{path} : description must be a YAML-safe plain scalar "
+            "(no ': ', ' #', trailing ':', or tab)."
         )
 
     return {"name": name, "description": description, "content": content}

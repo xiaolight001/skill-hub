@@ -1,6 +1,6 @@
 ---
 name: doc-prose-leakage
-description: `文字泄漏` 审计或修改“像泄漏的推理过程”的文字时使用——已失效的决策引用如 (decision N)、审计编号、未提交草稿的 §N；变更叙述如 used to、no longer、this cut；评审视角如 a later PR in this stack、rejected in review；对评审者喊话的辩护；控制流旁白；以及注释、文档、说明里的规划残留与含糊措辞。
+description: 【文字泄漏】 审计或修改“像泄漏的推理过程”的文字时使用——已失效的决策引用如 (decision N)、审计编号、未提交草稿的 §N；变更叙述如 used to、no longer、this cut；评审视角如 a later PR in this stack、rejected in review；对评审者喊话的辩护；控制流旁白；以及注释、文档、说明里的规划残留与含糊措辞。
 ---
 
 # 清理泄漏的推理过程

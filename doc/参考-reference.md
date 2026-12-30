@@ -28,7 +28,7 @@ exclude:
 | 非 skill 目录 | 以下划线开头（`_meta/`），loader 与校验脚本按"是否有 `SKILL.md`"判定，不依赖命名 |
 | 资源 | 允许 `scripts/`、`references/`、`assets/`，文件名可含中文（现状已有 `规格.md`），但目录名保持 ASCII |
 | 收录门槛 | 判据只在 [`AGENTS.md`](../AGENTS.md)「不要做」完整陈述一次，此处不复制 |
-| description | 必须以 `` `短中文名` `` 加一个半角空格开头（反引号内至少含汉字、不含空白），之后只写触发场景；由 `validate.py` 检查 |
+| description | 必须以 `【短中文名】` 加一个半角空格开头（括号内至少含汉字、不含空白），之后只写触发场景；整行是 YAML plain scalar，不得含 `: `、` #` 或制表符；由 `validate.py` 检查 |
 
 ## 2. 工具接入（cc switch）
 
@@ -62,7 +62,7 @@ exclude:
 | 检查 | 失败后果 |
 |---|---|
 | 每个直接 skill 目录，frontmatter `name` == 目录名 | AI 选错/找不到 |
-| `description` 以 `` `短中文名` `` 加空格开头，且非空 | 空描述导致无法选择；中文名缺失时无法在 catalog 区分 |
+| `description` 以 `【短中文名】` 加空格开头、非空，且不含 YAML plain scalar 敏感序列 | 空描述导致无法选择；中文名缺失时无法在 catalog 区分；YAML 解析失败时 skill 被静默跳过 |
 | skill 文本不出现盘符绝对路径、`http://localhost` 等机器专属路径 | skill 换项目即失效（P2 复发） |
 | 不含已知构建产物或无关二进制（`*.pyc`、`node_modules/`、`*.zip`、`*.ttf` 等） | 防止误把本地产物或无关文件收进 hub |
 | 每个顶层目录要么有 `SKILL.md`，要么是允许的非 skill 目录（`doc`、`_meta`） | 新建 skill 忘写 `SKILL.md` 时静默不生效 |
@@ -77,7 +77,7 @@ Hub 文档的内部链接与锚点由 `doc-management` 的 `lint` 检查（唯�
 
 | 编号 | 风险 | 对策 |
 |---|---|---|
-| R1 | 忘记写中文名前缀 | validate 检查 `description` 以 `` `短中文名` `` 加空格开头 |
+| R1 | 忘记写中文名前缀 | validate 检查 `description` 以 `【短中文名】` 加空格开头 |
 | R2 | 本机副本长期停在旧版 | 升级在 cc switch 里刷新来源完成（[指南 §3](指南-cookbook.md#3-更新来源)）；宿主仓库不记录版本 |
 | R3 | 全量暴露导致 catalog 偏大 | 接受的设计取舍；新增 skill 时控制 `description` 文本长度 |
 | R4 | cc switch 未配置本仓库为来源 | 宿主 README 写明接入步骤；接入由人工在 cc switch 完成 |
@@ -91,6 +91,7 @@ Hub 文档的内部链接与锚点由 `doc-management` 的 `lint` 检查（唯�
 | **R12** | 仓库改名后 cc switch 中保存的仓库地址失效 | 改名后在 cc switch 里更新来源 |
 | **R16** | 迁移时用 Robocopy / 资源管理器拖拽"复制目录"代替导出，把**未跟踪**内容一起搬进 hub | 实测 `media-promo-film` 工作区 **105 MB / 2800 文件**，tracked 仅 21 个（`template/app/node_modules` 被 `template/.gitignore` 忽略）。迁移必须用 `git ls-files` 列表 + `git archive` 导出，禁止复制目录 |
 | **R17** | 新机器默认 `python` 版本过低，管理脚本无法运行 | 版本下限为 3.9；低于 3.9 时脚本启动即打印原因并以退出码 2 结束（[解释器要求](参考-reference.md#4-解释器要求)） |
+| **R18** | `description` 是非法 YAML plain scalar，工具侧静默跳过整个 skill | 前缀用 `【】`，validate 检查 `description` 不含 `: `、` #` 与制表符 |
 
 ## 7. 开放问题登记
 

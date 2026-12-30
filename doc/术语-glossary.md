@@ -22,11 +22,11 @@ exclude:
 | **skill** | 一个顶层目录 + 其中的 `SKILL.md`（frontmatter 含 `name`、`description`） |
 | **宿主项目** | 使用 hub 内 skill 的项目，例如 `v2x-sandbox`。仓库里不含 hub 的任何文件 |
 | **cc switch** | 本机人工配置的技能来源切换工具；它把 `xiaolight001/skill-hub` 配成来源，把各 skill 安装成本机副本并链接进工具目录。不是本仓库的一部分 |
-| **本机副本** | cc switch 从来源安装下来的 skill 目录（`~/.cc-switch/skills/<name>`），工具实际加载的就是它 |
+| **本机副本** | cc switch 从来源安装下来的 skill 目录（`~/.cc-switch/skills/<name>`），工具实际加载的就是它；若其 `SKILL.md` frontmatter 含非法 YAML，工具会静默跳过 |
 | **扫描根** | AI 工具查找 skill 的固定目录，例如 `agent/skills`。hub 不能挂在这里 |
 | **catalog** | 工具加载到上下文里的 skill 目录，每项只含 `name` + `description` |
 | **渐进披露** | 先只给 catalog，命中后才加载正文。skill 机制的基础 |
-| **中文短名** | `description` 开头的 `` `短中文名` `` 前缀，供 catalog 里快速辨识 |
+| **中文短名** | `description` 开头的 `【短中文名】` 前缀，供 catalog 里快速辨识 |
 | **领域前缀** | `name` 开头的 `agent-` `ui-` `doc-` `code-` `hw-` `debug-` `test-` `git-` `core-` `media-` `req-` 之一，用于按领域分组 |
 | **快照** | 带日期的时点材料，例如实测数据、进度、复核结论。会过期，只作对比基线 |
 | **决策记录** | 为什么这么定、否决了什么。只增不改，被取代时保留原文加删除线 |

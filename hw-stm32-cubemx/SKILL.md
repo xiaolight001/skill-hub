@@ -1,6 +1,6 @@
 ---
 name: hw-stm32-cubemx
-description: `CubeMX工程` 处理 STM32CubeMX 工程配置、代码生成、工程核对或外设验证时使用，适用于不同 STM32 系列与项目结构。
+description: 【CubeMX工程】 处理 STM32CubeMX 工程配置、代码生成、工程核对或外设验证时使用，适用于不同 STM32 系列与项目结构。
 ---
 
 # STM32CubeMX 工程

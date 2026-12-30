@@ -1,6 +1,6 @@
 ---
 name: git-stacked-prs
-description: `堆叠PR` 落地一叠相互依赖的 GitHub PR（A ← B ← C，各自基于下一层），或合并一个 base 指向另一个开放 PR 分支的 PR 时使用；用户提到 stacked PRs、PR stack、dependent PRs、顺序合并多个相关 PR 时也用。
+description: 【堆叠PR】 落地一叠相互依赖的 GitHub PR（A ← B ← C，各自基于下一层），或合并一个 base 指向另一个开放 PR 分支的 PR 时使用；用户提到 stacked PRs、PR stack、dependent PRs、顺序合并多个相关 PR 时也用。
 ---
 
 # 用官方栈能力落地 GitHub PR 栈

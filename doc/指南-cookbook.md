@@ -23,7 +23,7 @@ exclude:
 ```powershell
 cd <hub-root>
 # 手工创建 hw-stm32-can/SKILL.md，frontmatter 与正文按 参考-reference.md 的「目录与命名约束」填写
-# description 必须以 `短中文名` 加一个空格开头
+# description 必须以 【短中文名】 加一个空格开头，且整行是合法的 YAML plain scalar
 python _meta/validate.py
 python doc-management/scripts/index_docs.py lint .
 git add hw-stm32-can; git commit -m "feat(hw-stm32-can): 初版"

@@ -2,7 +2,7 @@
 include:
   - 方案取舍
   - 被否决的替代方案
-  - 决策 D1 至 D17
+  - 决策 D1 至 D18
   - 旧决策归档
   - 两项决定说明
 
@@ -70,6 +70,7 @@ exclude:
 | **D15** | 收录外部 skill 只取正文协议，宿主专属的触发与调用声明不进 hub | `disable-model-invocation`、`agents/openai.yaml` 这类字段在本仓库没有消费方：校验不拦额外键、宿主也不读，写进去等于静默失效；用户触发约束改由 description 的触发措辞承担（一致性） |
 | **D16** | 取消宿主加桩与 junction，改由 cc switch 直接指向 `vendor/skills-hub` 作为技能来源 | 桩层与 junction 维护成本高（bootstrap / doctor / 排除规则 / 搬家重跑）；cc switch 已在用，由人工操作接入即可。代价是接受全量暴露、废止按需暴露目标；项目专属 skill 仍在宿主 `agent/skills` 由 cc switch 额外指向。同步决定 description 加 `[短中文名] ` 前缀，由 validate 校验。**2026-12-30 追加**：`name` 统一为「领域前缀-对象」，前缀白名单 `agent- ui- doc- code- hw- debug- test- git- core- media- req-` 由 validate 校验；全部 15 个 skill 已重命名，无旧名别名，宿主 cc switch 配置需同步改名（人工处理）。**2026-12-30 再追加**：`vendor/skills-hub` 挂载点已由 D17 取消，来源改为 GitHub 仓库本身 |
 | **D17** | 取消 `vendor/skills-hub` submodule 部署，完全改用 cc switch 以 GitHub 仓库 `xiaolight001/skill-hub` 为技能来源 | cc switch 的 `skill-backups` 元数据已记录该仓库为来源（`readmeUrl` 指向 GitHub），它自己就把每个 skill 安装到 `~/.cc-switch/skills/<name>` 并以目录链接接进各工具；宿主侧再挂一份 submodule 只是多一份副本与一条版本链。取消后宿主项目零改动、无 `.gitmodules`、无 bump 动作；代价是失去按项目 pin（D6 归档），升级改为在 cc switch 刷新来源。同步：skill 内的脚本路径从 `vendor/skills-hub/<name>/scripts/...` 改为 skill 目录内相对路径 `scripts/...`；`架构`/`参考`/`指南`/`术语`/`AGENTS`/`README` 去掉挂载点、gitlink、bump 表述 |
+| **D18** | `description` 前缀改为 `【短中文名】`，整行必须是合法 YAML plain scalar | 原反引号前缀 `` `短中文名` `` 在 YAML plain scalar 中是保留起始字符，Copilot 运行时解析 frontmatter 失败，15 个 skill 全部被静默跳过；validate 原先只用正则取行，未校验 YAML 合法性。改为全角括号前缀后不再触发 YAML indicator，validate 同步检查 `: `、` #`、制表符等敏感序列 |
 
 ## 3. 决定说明：桩层为什么放在项目内（已归档）
 
