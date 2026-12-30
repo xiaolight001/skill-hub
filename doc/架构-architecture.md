@@ -58,8 +58,7 @@ exclude:
 ```
 # <hub-root>、<project-root> 表示任意存放位置，与盘符、用户名、目录层级无关
 <hub-root>\                             ← 唯一真源（GitHub，1 个 git 仓库）
-├─ agent-experience\SKILL.md            每个 skill 一个顶层目录
-├─ doc-management\SKILL.md
+├─ doc-management\SKILL.md              每个 skill 一个顶层目录
 ├─ doc\                                 项目文档，INDEX.md 由索引模式生成
 ├─ _meta\                               下划线前缀 = 非 skill 目录
 │  └─ validate.py                      内容校验

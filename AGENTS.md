@@ -51,7 +51,7 @@ python doc-management/scripts/index_docs.py lint .
 
 ## 写 skill 时遵循的原则
 
-修改或新增任何 `SKILL.md` 前先读 [`agent-experience`](./agent-experience/SKILL.md)。它规定面向模型的文本如何组织：最小上下文起步、发现路径显式、关键约束前置、输出有界、同一事实只说一次。
+修改或新增任何 `SKILL.md` 前先读 [`doc-management/上下文设计.md`](./doc-management/上下文设计.md)。它规定面向模型的文本如何组织：最小上下文起步、发现路径显式、关键约束前置、输出有界、同一事实只说一次。
 
 本仓库最容易违反的是后两条。同一条规则一旦被复制到架构、参考、指南、README、模板多处，改动时就会留下过期引用（已废止的 D10 曾同时出现在 5 个位置）。改规则前先确认它只在一个地方完整陈述，其余位置只放指针。
 

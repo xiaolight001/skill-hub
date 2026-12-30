@@ -46,7 +46,7 @@ exclude:
 
 | 措施 | 落在哪 |
 |---|---|
-| 同一事实只在一个地方完整陈述，其余放指针 | `agent-experience` 技能；`AGENTS.md` |
+| 同一事实只在一个地方完整陈述，其余放指针 | [`doc-management/上下文设计.md`](../doc-management/上下文设计.md)；`AGENTS.md` |
 | 决策废止时同步搜索全部引用处 | [`决策-decisions.md`](./决策-decisions.md)（只增不改 + 删除线） |
 | 文档按用途分层，历史材料只进快照/变更史 | [`doc-management/SKILL.md`](../doc-management/SKILL.md) |
 | 引用一律用相对链接，不用章节号 | 同上 |
