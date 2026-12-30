@@ -1,5 +1,5 @@
 ---
-name: test-ci-reliability
+name: code-ci-reliability
 description: 【测试稳定性】 设计、评审或诊断在 CI 并发、共享主机资源、时钟、进程全局状态、子进程、网络监听或异步清理下可能不确定失败的测试时使用；排查 flaky 用例、评审测试隔离性时也用。
 ---
 

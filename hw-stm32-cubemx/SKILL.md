@@ -8,7 +8,7 @@ description: 【CubeMX工程】 处理 STM32CubeMX 工程配置、代码生成�
 权威规格是同目录 `规格.md`；本文给出通用工作流，详细检查规则以规格为准。先识别当前工程，不假设固定仓库、板卡、MCU、引脚、时钟或构建脚本。
 
 ```text
-python scripts/ioc_check.py <工程目录> [--netlist <hw-netlist-view网表视图> --mcu <MCU位号>] [--hse-hz <外部高速时钟Hz>] [--generated-dir <生成物目录>] [--launch <launch.json>]
+python scripts/ioc_check.py <工程目录> [--netlist <网表视图> --mcu <MCU位号>] [--hse-hz <外部高速时钟Hz>] [--generated-dir <生成物目录>] [--launch <launch.json>]
 ```
 
 ## 单一真源
@@ -42,7 +42,7 @@ python scripts/ioc_check.py <工程目录> [--netlist <hw-netlist-view网表视�
 
 1. **定位工程**：确认工程目录、唯一目标 `.ioc`、CubeMX 版本，以及工程实际生成目录。多份 `.ioc` 或多个目标工程时先询问。
 2. **收集硬件依据**：查找本工程的网表视图、原理图、板级说明或用户提供的约束。记录其路径及 MCU 位号；没有这些依据时，跳过相应的硬件交叉检查，不猜测。
-3. **检查配置与生成物**：运行 `ioc_check.py`。网表交叉检查只支持 hw-netlist-view 文本视图，提供 `--netlist` 时必须同时提供 `--mcu` 位号；只有硬件资料明确给出外部高速时钟频率时才提供 `--hse-hz`。非默认生成目录用 `--generated-dir` 指定；调试配置可用 `--launch` 指定。
+3. **检查配置与生成物**：运行 `ioc_check.py`。网表交叉检查只支持网表文本视图，提供 `--netlist` 时必须同时提供 `--mcu` 位号；只有硬件资料明确给出外部高速时钟频率时才提供 `--hse-hz`。非默认生成目录用 `--generated-dir` 指定；调试配置可用 `--launch` 指定。
 4. **处理差异**：区分 `.ioc` 配置错误、硬件资料不一致、生成物过期和检查器不支持的结构。明确差异属于哪一类后，再改对应的权威来源。
 5. **生成代码**：按用户要求或项目已有流程执行 CubeMX GENERATE CODE。确认目标工程和输出目录后再运行，不臆测 CLI 参数或脚本路径。
 6. **构建与验证**：从项目 README、构建配置或既有脚本发现真实构建/烧写命令；不假定 CMake、Make、IDE 或特定工具链。按目标外设选择寄存器、调试器与板上观测验证。
